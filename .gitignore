@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+copias/
+*.bin
+*.gbl
+*.parte
+*.log
+firmware/zbridge/linux/zbridge
+firmware/emulador/emu
+firmware/emulador/emu_bl
+firmware/emulador/tab.h
+firmware/emulador/tab_bl.h
+firmware/emulador/syms.txt
+firmware/emulador/bl.syms

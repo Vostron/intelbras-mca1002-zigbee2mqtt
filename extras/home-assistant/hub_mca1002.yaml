@@ -1,0 +1,94 @@
+rest_command:
+  hub_mca1002:
+    url: http://IP_DO_HUB:9638/{{ recurso }}
+    method: post
+    content_type: text/plain
+    payload: "{{ comando }}"
+    timeout: 5
+  hub_mca1002_ler:
+    url: http://IP_DO_HUB:9638/{{ recurso }}
+    method: get
+    timeout: 5
+
+template:
+  - triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+        seconds: 20
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type:
+          - hub_mca1002_mudou
+          - event_template_reloaded
+      - trigger: state
+        entity_id: switch.hub_mca1002_alarme
+        to: "on"
+        for:
+          seconds: 61
+    actions:
+      - action: rest_command.hub_mca1002_ler
+        data:
+          recurso: siren
+        response_variable: sirene
+        continue_on_error: true
+      - action: rest_command.hub_mca1002_ler
+        data:
+          recurso: led
+        response_variable: luzes
+        continue_on_error: true
+    switch:
+      - name: Alarme do hub
+        unique_id: hub_mca1002_alarme
+        default_entity_id: switch.hub_mca1002_alarme
+        availability: "{{ sirene is defined and sirene.status == 200 }}"
+        state: "{{ sirene.content.on }}"
+        icon: "{{ 'mdi:alarm-light' if sirene.content.on else 'mdi:alarm-light-outline' }}"
+        turn_on:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: siren
+              comando: "on 60 100"
+          - event: hub_mca1002_mudou
+        turn_off:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: siren
+              comando: "off"
+          - event: hub_mca1002_mudou
+      - name: Som do hub
+        unique_id: hub_mca1002_som
+        default_entity_id: switch.hub_mca1002_som
+        availability: "{{ sirene is defined and sirene.status == 200 }}"
+        state: "{{ not sirene.content.silent }}"
+        icon: "{{ 'mdi:volume-high' if not sirene.content.silent else 'mdi:volume-off' }}"
+        turn_on:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: silent
+              comando: "off"
+          - event: hub_mca1002_mudou
+        turn_off:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: silent
+              comando: "on"
+          - event: hub_mca1002_mudou
+      - name: LEDs do hub
+        unique_id: hub_mca1002_leds
+        default_entity_id: switch.hub_mca1002_leds
+        availability: "{{ luzes is defined and luzes.status == 200 }}"
+        state: "{{ luzes.content.on }}"
+        icon: "{{ 'mdi:led-on' if luzes.content.on else 'mdi:led-off' }}"
+        turn_on:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: led
+              comando: "on"
+          - event: hub_mca1002_mudou
+        turn_off:
+          - action: rest_command.hub_mca1002
+            data:
+              recurso: led
+              comando: "off"
+          - event: hub_mca1002_mudou
