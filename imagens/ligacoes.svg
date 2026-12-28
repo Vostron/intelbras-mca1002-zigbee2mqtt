@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1030" width="1000" height="1030">
+<title>Como as partes se ligam</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c3cad3"/></marker></defs>
+<style>text{font-family:"DejaVu Sans",Verdana,sans-serif;fill:#ffffff}.t{font-size:38px;font-weight:700;text-anchor:middle}.s{font-size:29px;fill:#c3cad3;text-anchor:middle}.r{font-size:29px;fill:#c3cad3}.h{font-size:32px;font-weight:700;text-anchor:middle}.l{stroke:#c3cad3;stroke-width:4}</style>
+<rect width="1000" height="1030" rx="28" fill="#15181c"/>
+<rect x="270" y="40" width="460" height="100" rx="16" fill="#1f242b" stroke="#6e7681" stroke-width="4"/>
+<text x="500.0" y="104.0" class="t">Aparelhos Zigbee</text>
+<line x1="500" y1="147" x2="500" y2="283" class="l" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="524" y="196" class="r">Zigbee</text>
+<rect x="60" y="230" width="880" height="480" rx="24" fill="none" stroke="#8b949e" stroke-width="3" stroke-dasharray="12 10"/><rect x="92" y="208" width="196" height="44" fill="#15181c"/><text x="190" y="242" class="h">MCA 1002</text>
+<rect x="150" y="290" width="700" height="140" rx="16" fill="#1f242b" stroke="#c77dff" stroke-width="4"/>
+<text x="500.0" y="352.0" class="t">Chip Zigbee</text><text x="500.0" y="396.0" class="s">EFR32MG21, com o NCP EmberZNet</text>
+<line x1="500" y1="437" x2="500" y2="523" class="l" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="524" y="491.0" class="r">serial da placa</text>
+<rect x="150" y="530" width="700" height="140" rx="16" fill="#1f242b" stroke="#4da3ff" stroke-width="4"/>
+<text x="500.0" y="592.0" class="t">Chip Wi-Fi</text><text x="500.0" y="636.0" class="s">SV32WB06, com o zbridge</text>
+<line x1="230" y1="677" x2="230" y2="873" class="l" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="254" y="767.0" class="r">Wi-Fi,</text>
+<text x="254" y="805.0" class="r">TCP 6638</text>
+<line x1="640" y1="677" x2="640" y2="873" class="l" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="664" y="767.0" class="r">HTTP 9638: sirene,</text>
+<text x="664" y="805.0" class="r">LEDs e métricas</text>
+<rect x="60" y="880" width="340" height="110" rx="16" fill="#1f242b" stroke="#3ddc84" stroke-width="4"/>
+<text x="230.0" y="949.0" class="t">Zigbee2MQTT</text>
+<rect x="560" y="880" width="380" height="110" rx="16" fill="#1f242b" stroke="#3ddc84" stroke-width="4"/>
+<text x="750.0" y="949.0" class="t">Home Assistant</text>
+<line x1="407" y1="935" x2="553" y2="935" class="l" marker-start="url(#a)" marker-end="url(#a)"/><text x="480" y="917" class="r" text-anchor="middle">MQTT</text>
+</svg>

@@ -4,16 +4,7 @@ Transforme o hub Zigbee da Intelbras em um rádio Zigbee local para o **Zigbee2M
 
 > **Estado:** em uso em um hub de verdade, com o `zbridge` 0.5.1, o Zigbee2MQTT 2.14.4 e o Home Assistant. Ninguém ainda repetiu em outro aparelho: veja [o que falta provar](docs/10-problemas-conhecidos.md).
 
-```mermaid
-flowchart LR
-    subgraph hub [MCA 1002]
-        Z[Chip Zigbee<br>EFR32MG21<br>NCP EmberZNet] <-->|serial da placa| W[Chip Wi-Fi<br>SV32WB06<br>zbridge]
-    end
-    D[Aparelhos Zigbee] <-->|Zigbee| Z
-    W <-->|Wi-Fi, TCP 6638| M[Zigbee2MQTT]
-    W <-->|HTTP 9638: sirene, LEDs, métricas| H[Home Assistant]
-    M <-->|MQTT| H
-```
+<p align="center"><img src="imagens/ligacoes.png" width="560" alt="Como as partes se ligam: os aparelhos falam Zigbee com o chip Zigbee do hub; ele conversa pela serial da placa com o chip Wi-Fi; o chip Wi-Fi atende o Zigbee2MQTT na porta TCP 6638 e o Home Assistant por HTTP na 9638; o Zigbee2MQTT e o Home Assistant se falam por MQTT"></p>
 
 ![Placa do MCA 1002 com os pontos usados](imagens/placa.jpg)
 
